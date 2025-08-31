@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FiliereFit v2.0</title>
+    <link rel="stylesheet" href="App.css">
+    <!-- Lucide Icons -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/lucide.min.js"></script>
+</head>
+<body>
+    <div id="app" class="app-container">
+        <div class="main-wrapper">
+            <!-- Header -->
+            <div class="header">
+                <h1 class="app-title">
+                    <i data-lucide="book-open" class="title-icon"></i>
+                    FiliereFit v2.0
+                </h1>
+                <p class="app-subtitle">(Promo 28)</p>
+                <p class="app-description">Découvrez vos chances d'admission selon votre filière</p>
+            </div>
+
+            <!-- Input Form -->
+            <div class="form-card">
+                <h2 class="section-title">
+                    <i data-lucide="calculator" class="section-icon"></i>
+                    Calcul de votre moyenne
+                </h2>
+                
+                <div class="input-grid">
+                    <!-- 1A Mark -->
+                    <div class="input-group">
+                        <label class="input-label">
+                            Note 1A (0.00 - 20.00)
+                        </label>
+                        <input
+                            type="text"
+                            id="mark1A"
+                            class="input-field"
+                            placeholder="Ex: 15,5 ou 15.5"
+                        />
+                    </div>
+
+                    <!-- 2A Mark -->
+                    <div class="input-group">
+                        <label class="input-label">
+                            Note 2A (0.00 - 20.00)
+                        </label>
+                        <input
+                            type="text"
+                            id="mark2A"
+                            class="input-field"
+                            placeholder="Ex: 14,25 ou 14.25"
+                        />
+                    </div>
+
+                    <!-- Average Display -->
+                    <div class="input-group">
+                        <label class="input-label">
+                            Moyenne calculée
+                        </label>
+                        <div id="averageDisplay" class="average-display">
+                            ---
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filiere Selection -->
+                <div class="filiere-group">
+                    <label class="input-label">
+                        Choisissez votre filière
+                    </label>
+                    <select id="selectedFiliere" class="select-field">
+                        <option value="">-- Sélectionnez une filière --</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Results -->
+            <div id="resultsCard" class="results-card" style="display: none;">
+                <h2 class="section-title">
+                    <i data-lucide="trending-up" class="section-icon"></i>
+                    Résultats d'admission
+                </h2>
+
+                <!-- Admission Status -->
+                <div class="status-grid">
+                    <!-- Admission Result -->
+                    <div id="admissionStatus" class="status-card">
+                        <div class="status-header">
+                            <i id="admissionIcon" class="status-icon"></i>
+                            <h3 id="admissionTitle" class="status-title"></h3>
+                        </div>
+                        <p id="admissionText" class="status-text"></p>
+                    </div>
+
+                    <!-- Saturation Status -->
+                    <div id="saturationStatus" class="status-card">
+                        <div class="status-header">
+                            <i id="saturationIcon" class="status-icon"></i>
+                            <h3 id="saturationTitle" class="status-title"></h3>
+                        </div>
+                        <p id="saturationText" class="status-text"></p>
+                    </div>
+                </div>
+
+                <!-- Statistics -->
+                <div class="stats-grid">
+                    <div class="stat-card stat-blue">
+                        <div id="statMoyenne" class="stat-value">0.0</div>
+                        <div class="stat-label">Votre Moyenne</div>
+                    </div>
+                    
+                    <div class="stat-card stat-purple">
+                        <div id="statRankFiliere" class="stat-value">0</div>
+                        <div class="stat-label">Rang dans la filière</div>
+                    </div>
+                    
+                    <div class="stat-card stat-green">
+                        <div id="statRankOverall" class="stat-value">0</div>
+                        <div class="stat-label">Rang sur 323</div>
+                    </div>
+                    
+                    <div class="stat-card stat-orange">
+                        <div id="statPlaces" class="stat-value">0</div>
+                        <div class="stat-label">Places disponibles</div>
+                    </div>
+                </div>
+
+                <!-- Detailed Information -->
+                <div class="details-section">
+                    <h3 class="details-title">Informations détaillées</h3>
+                    <div class="details-grid">
+                        <div class="detail-item">
+                            <span class="detail-label">Filière sélectionnée:</span>
+                            <span id="detailFiliere" class="detail-value"></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Total candidats filière:</span>
+                            <span id="detailTotal" class="detail-value"></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Places allouées:</span>
+                            <span id="detailPlaces" class="detail-value"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        )}
+
+        <!-- Last Admission Ranks -->
+        <div class="ranks-card">
+            <h2 class="section-title">
+                <i data-lucide="users" class="section-icon"></i>
+                Statut des filières et derniers rangs admis
+            </h2>
+            <div id="ranksGrid" class="ranks-grid">
+                <!-- Ranks will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>FiliereFit v2.0 - Système d'aide à l'orientation Promo 28</p>
+            <p>Données basées sur 323 candidats réels</p>
+            <div class="credits">
+                <p class="credit-main">Made by Mohammed Amine Hssaine</p>
+                <p class="credit-data">Data Collection: Yahya Amajane</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="App.js"></script>
+</body>
+</html>

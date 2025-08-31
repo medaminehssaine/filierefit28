@@ -1,0 +1,436 @@
+/* App.css - Pure CSS for FiliereFit v2.0 */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+  line-height: 1.6;
+}
+
+.app-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #eff6ff 0%, #e0e7ff 100%);
+  padding: 1rem;
+}
+
+.main-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Header Styles */
+.header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.app-title {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #1f2937;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.title-icon {
+  color: #2563eb;
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.app-subtitle {
+  font-size: 1.25rem;
+  color: #4b5563;
+  font-weight: 500;
+}
+
+.app-description {
+  color: #6b7280;
+  margin-top: 0.5rem;
+}
+
+/* Card Styles */
+.form-card, .results-card, .ranks-card {
+  background: white;
+  border-radius: 1rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  padding: 2rem;
+  margin-bottom: 2rem;
+}
+
+.section-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #1f2937;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.section-icon {
+  color: #2563eb;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+/* Input Styles */
+.input-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.input-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #374151;
+  margin-bottom: 0.5rem;
+}
+
+.input-field, .select-field {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+}
+
+.input-field:focus, .select-field:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.average-display {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background-color: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  text-align: center;
+  color: #1f2937;
+}
+
+.filiere-group {
+  margin-top: 1.5rem;
+}
+
+/* Status Grid */
+.status-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.status-card {
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  border: 2px solid;
+}
+
+.status-card.admitted {
+  background-color: #f0fdf4;
+  border-color: #bbf7d0;
+}
+
+.status-card.rejected {
+  background-color: #fef2f2;
+  border-color: #fecaca;
+}
+
+.status-card.saturated {
+  background-color: #fff7ed;
+  border-color: #fed7aa;
+}
+
+.status-card.available {
+  background-color: #eff6ff;
+  border-color: #bfdbfe;
+}
+
+.status-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.status-icon {
+  width: 2rem;
+  height: 2rem;
+}
+
+.status-card.admitted .status-icon {
+  color: #16a34a;
+}
+
+.status-card.rejected .status-icon {
+  color: #dc2626;
+}
+
+.status-card.saturated .status-icon {
+  color: #ea580c;
+}
+
+.status-card.available .status-icon {
+  color: #2563eb;
+}
+
+.status-title {
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+.status-text {
+  color: #4b5563;
+  font-size: 0.875rem;
+}
+
+/* Statistics Grid */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.stat-card {
+  color: white;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  text-align: center;
+  background: linear-gradient(135deg, var(--start-color), var(--end-color));
+}
+
+.stat-blue {
+  --start-color: #3b82f6;
+  --end-color: #2563eb;
+}
+
+.stat-purple {
+  --start-color: #8b5cf6;
+  --end-color: #7c3aed;
+}
+
+.stat-green {
+  --start-color: #10b981;
+  --end-color: #059669;
+}
+
+.stat-orange {
+  --start-color: #f59e0b;
+  --end-color: #d97706;
+}
+
+.stat-value {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.stat-label {
+  font-size: 0.875rem;
+  opacity: 0.9;
+  margin-top: 0.25rem;
+}
+
+/* Details Section */
+.details-section {
+  background-color: #f9fafb;
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+}
+
+.details-title {
+  font-size: 1.125rem;
+  font-weight: bold;
+  color: #1f2937;
+  margin-bottom: 1rem;
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.detail-item {
+  font-size: 0.875rem;
+}
+
+.detail-label {
+  font-weight: 500;
+  color: #374151;
+}
+
+.detail-value {
+  margin-left: 0.5rem;
+  color: #2563eb;
+  font-weight: 600;
+}
+
+/* Ranks Section */
+.ranks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.rank-item {
+  background-color: #f9fafb;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  border: 2px solid #e5e7eb;
+  transition: all 0.2s ease;
+}
+
+.rank-item.saturated {
+  background-color: #fff7ed;
+  border-color: #fed7aa;
+}
+
+.rank-item.available {
+  background-color: #eff6ff;
+  border-color: #bfdbfe;
+}
+
+.rank-status {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  display: inline-block;
+}
+
+.rank-status.saturated {
+  background-color: #ea580c;
+  color: white;
+}
+
+.rank-status.available {
+  background-color: #2563eb;
+  color: white;
+}
+
+.rank-filiere {
+  font-weight: bold;
+  color: #1f2937;
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+}
+
+.rank-info {
+  font-size: 0.875rem;
+  color: #4b5563;
+  margin-bottom: 0.25rem;
+}
+
+.rank-number {
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.rank-moyenne {
+  font-weight: 600;
+  color: #2563eb;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  margin-top: 2rem;
+  color: #6b7280;
+  font-size: 0.875rem;
+}
+
+.footer p {
+  margin-bottom: 0.25rem;
+}
+
+.credits {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #d1d5db;
+}
+
+.credit-main {
+  font-weight: 500;
+  color: #374151;
+}
+
+.credit-data {
+  margin-top: 0.25rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .app-container {
+    padding: 0.5rem;
+  }
+
+  .app-title {
+    font-size: 2rem;
+  }
+
+  .title-icon {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .form-card, .results-card, .ranks-card {
+    padding: 1.5rem;
+  }
+
+  .input-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .status-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+
+  .details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ranks-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .app-title {
+    font-size: 1.75rem;
+  }
+}
